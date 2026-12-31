@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUMIT THANDAR — Performance Marketer Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            matte: {
+              950: '#0E0E0E',
+              900: '#0E0E0E',
+              800: '#141414',
+              700: '#1E1E1E',
+            },
+            gold: {
+              300: '#E6CC80',
+              400: '#D4AF37',
+              500: '#C5A059',
+              600: '#A8894B',
+            },
+            offwhite: '#F5F3EE',
+          },
+          fontFamily: {
+            sans: ['"Inter"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Luxury Editorial Styling */
+    body {
+      background-color: #0E0E0E;
+      color: #F5F3EE;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0E0E;
+    }
+
+    /* Subtle Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0D0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9A96E;
+    }
+
+    /* Reveal Animations via Intersection Observer */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    /* Monochrome editorial hover effect on portrait */
+    .editorial-portrait {
+      filter: grayscale(100%) contrast(1.08);
+      transition: filter 0.6s ease, transform 0.6s ease;
+    }
+    .portrait-container:hover .editorial-portrait {
+      filter: grayscale(20%) contrast(1.05);
+      transform: scale(1.02);
+    }
+
+    /* Minimal nav link underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background-color: #D4AF37;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: #D4AF37;
+    }
+
+    /* Subtle floating animation for scroll indicator */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.6; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+    .scroll-cue {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+
+    /* Toast notification */
+    #toast {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="bg-matte-900 text-offwhite selection:bg-gold-500 selection:text-matte-950">
+
+  <!-- Hidden file input for interactive photo upload -->
+  <input type="file" id="photoUploadInput" accept="image/*" class="hidden" />
+
+  <!-- Custom Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4">
+    <div class="bg-matte-800 border border-gold-500/50 text-offwhite px-5 py-3 rounded-lg shadow-2xl flex items-center gap-3 text-sm">
+      <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Minimal Fixed Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-500 bg-matte-900/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="font-display font-bold text-xl tracking-tight text-offwhite flex items-center gap-1 group">
+        SUMIT THANDAR<span class="text-gold-400 text-2xl leading-none">.</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.22em] uppercase text-neutral-400">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#tools" class="nav-link">Tools</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 text-offwhite hover:text-gold-400 transition-colors">
+        <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+        </svg>
+        <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="md:hidden hidden bg-matte-950/95 border-b border-white/10 px-6 py-6">
+      <nav class="flex flex-col gap-5 text-xs font-medium tracking-[0.22em] uppercase text-neutral-300">
+        <a href="#home" class="mobile-nav-link hover:text-gold-400 py-1">Home</a>
+        <a href="#about" class="mobile-nav-link hover:text-gold-400 py-1">About</a>
+        <a href="#skills" class="mobile-nav-link hover:text-gold-400 py-1">Skills</a>
+        <a href="#tools" class="mobile-nav-link hover:text-gold-400 py-1">Tools</a>
+        <a href="#services" class="mobile-nav-link hover:text-gold-400 py-1">Services</a>
+        <a href="#contact" class="mobile-nav-link hover:text-gold-400 py-1">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         SECTION 1: HOME (HERO)
+         Inspired by dark editorial split layout
+    =========================================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 bg-matte-900 overflow-hidden">
+      <!-- Subtle ambient glow -->
+      <div class="pointer-events-none absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 w-full py-12 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Left Column: High-Impact Typography -->
+          <div class="lg:col-span-7 space-y-8 reveal is-visible">
+            <div class="flex items-center gap-4">
+              <span class="h-[1px] w-10 bg-gold-400"></span>
+              <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-medium">Performance Marketer</span>
+            </div>
+
+            <div class="space-y-4">
+              <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight leading-[1.02] text-offwhite">
+                SUMIT<br />
+                <span class="text-offwhite/90">THANDAR</span>
+              </h1>
+              <p class="text-lg sm:text-2xl text-gold-500 font-light tracking-wide pt-2">
+                Turning data into growth.
+              </p>
+            </div>
+
+            <p class="text-neutral-400 max-w-lg text-sm sm:text-base leading-relaxed font-light">
+              Crafting measurable digital advertising strategies, precision audience targeting, and analytics-driven growth for ambitious brands.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#services" class="inline-flex items-center justify-center px-8 py-4 rounded-sm bg-gold-500 text-matte-950 font-semibold text-xs uppercase tracking-[0.2em] hover:bg-gold-400 transition-all duration-300 shadow-lg shadow-gold-500/10">
+                View Services
+              </a>
+              <a href="#contact" class="inline-flex items-center justify-center px-8 py-4 rounded-sm border border-white/20 text-offwhite font-medium text-xs uppercase tracking-[0.2em] hover:border-gold-400 hover:text-gold-400 transition-all duration-300">
+                Contact Me
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Monochrome Editorial Portrait -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end reveal is-visible delay-200">
+            <div class="portrait-container relative w-full max-w-md aspect-[4/5] rounded-sm overflow-hidden bg-matte-800 border border-white/10 group cursor-pointer shadow-2xl" onclick="triggerPhotoUpload('hero')" title="Click to upload your professional photo">
+              
+              <!-- Image Element displaying the 1st uploaded image by default -->
+              <img id="heroPortraitImg" src="WhatsApp Image 2026-12-30 at 8.43.33 PM.jpeg" alt="Sumit Thandar Portrait" class="editorial-portrait w-full h-full object-cover object-top" />
+
+              <!-- Hover overlay for replacing uploaded photo -->
+              <div id="heroReplaceOverlay" class="absolute inset-0 bg-matte-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold-400 border border-gold-400 px-5 py-2.5 bg-matte-950/80">
+                  Replace Photo
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Down Indicator -->
+      <a href="#about" aria-label="Scroll to About section" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-neutral-500 hover:text-gold-400 transition-colors scroll-cue">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: ABOUT ME
+         Inspired by asymmetric editorial layout
+    =========================================== -->
+    <section id="about" class="py-24 lg:py-36 bg-matte-950 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+          
+          <!-- Left Column: High-Contrast Editorial Portrait Frame -->
+          <div class="lg:col-span-5 reveal">
+            <div class="portrait-container relative w-full aspect-square sm:aspect-[4/4.5] bg-matte-900 border border-white/10 rounded-sm overflow-hidden group cursor-pointer shadow-xl" onclick="triggerPhotoUpload('about')" title="Click to upload an alternate photo">
+              <!-- Image Element displaying the 2nd uploaded image by default -->
+              <img id="aboutPortraitImg" src="TikTok · VAWZIFY Studio.jpeg" alt="YOU VS YOU. Chess Pawn and King Mirror Reflection" class="editorial-portrait w-full h-full object-cover" />
+
+              <div id="aboutReplaceOverlay" class="absolute inset-0 bg-matte-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold-400 border border-gold-400 px-5 py-2.5 bg-matte-950/80">
+                  Replace Photo
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Editorial Bio -->
+          <div class="lg:col-span-7 space-y-8 reveal delay-200">
+            <div class="flex items-center gap-4">
+              <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold">About Me</span>
+              <span class="h-[1px] flex-1 max-w-[80px] bg-gold-500/40"></span>
+            </div>
+
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl lg:text-4xl text-offwhite leading-snug tracking-tight">
+              Strategy built on precision, creativity grounded in data.
+            </h2>
+
+            <p class="text-neutral-300 text-base sm:text-lg leading-relaxed font-light">
+              "I'm an aspiring Performance Marketer passionate about digital advertising, audience targeting, data analytics and business growth. I aim to develop effective marketing strategies that help businesses reach the right audience and achieve measurable results."
+            </p>
+
+            <!-- Subtle Divider & Key Focus Tags -->
+            <div class="pt-6 border-t border-white/10">
+              <p class="text-[10px] uppercase tracking-[0.25em] text-neutral-500 mb-5">Core Pillars</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="border border-white/10 bg-matte-900 px-4 py-3 rounded-sm">
+                  <span class="block text-gold-400 text-xs font-medium tracking-wide">Digital</span>
+                  <span class="text-xs text-neutral-400">Advertising</span>
+                </div>
+                <div class="border border-white/10 bg-matte-900 px-4 py-3 rounded-sm">
+                  <span class="block text-gold-400 text-xs font-medium tracking-wide">Audience</span>
+                  <span class="text-xs text-neutral-400">Targeting</span>
+                </div>
+                <div class="border border-white/10 bg-matte-900 px-4 py-3 rounded-sm">
+                  <span class="block text-gold-400 text-xs font-medium tracking-wide">Data</span>
+                  <span class="text-xs text-neutral-400">Analytics</span>
+                </div>
+                <div class="border border-white/10 bg-matte-900 px-4 py-3 rounded-sm">
+                  <span class="block text-gold-400 text-xs font-medium tracking-wide">Measurable</span>
+                  <span class="text-xs text-neutral-400">Growth</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: SKILLS
+         Unified Matte Black editorial grid
+    =========================================== -->
+    <section id="skills" class="py-24 lg:py-36 bg-matte-900 text-offwhite border-t border-gold-500/15">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+          <div class="space-y-4">
+            <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold block">Expertise</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-offwhite">
+              Skills &amp; Capabilities
+            </h2>
+          </div>
+          <p class="text-[#A0A0A0] max-w-md text-sm sm:text-base leading-relaxed">
+            A balanced foundation across paid media, performance analytics, search visibility, and creative execution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Skill Card 1 -->
+          <div class="reveal bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">01</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">Paid Advertising</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Google Ads, Meta Ads</p>
+          </div>
+
+          <!-- Skill Card 2 -->
+          <div class="reveal delay-100 bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">02</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">Analytics</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Google Analytics 4, Reporting</p>
+          </div>
+
+          <!-- Skill Card 3 -->
+          <div class="reveal delay-200 bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">03</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">SEO</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Keyword Research, SEO Basics</p>
+          </div>
+
+          <!-- Skill Card 4 -->
+          <div class="reveal bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">04</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">Marketing</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Campaign Strategy, Audience Research</p>
+          </div>
+
+          <!-- Skill Card 5 -->
+          <div class="reveal delay-100 bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">05</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">Creative</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Ad Copywriting, Creative Strategy</p>
+          </div>
+
+          <!-- Skill Card 6 -->
+          <div class="reveal delay-200 bg-matte-800 border border-gold-500/20 p-8 rounded-sm hover:border-gold-400 transition-all duration-300 group">
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-semibold text-gold-400 tracking-[0.2em]">06</span>
+              <span class="w-8 h-[1px] bg-gold-500/30 group-hover:bg-gold-400 transition-colors"></span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-offwhite mb-3">Tools</h3>
+            <p class="text-sm text-[#A0A0A0] leading-relaxed">Google Sheets, Excel, Canva</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: TOOLS I USE
+         Minimal matte-black showcase with crisp custom SVG icons
+    =========================================== -->
+    <section id="tools" class="py-24 lg:py-32 bg-matte-900 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold block mb-4">Tech Stack</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-offwhite">
+            Tools I Use
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 reveal delay-100">
+          
+          <!-- Tool 1: Google Ads -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-12 6 12M5.5 13h7" />
+                <circle cx="18" cy="15" r="3" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Google Ads</span>
+          </div>
+
+          <!-- Tool 2: Meta Ads Manager -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Meta Ads Manager</span>
+          </div>
+
+          <!-- Tool 3: Google Analytics -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16M7 20v-6m5 6V10m5 10V4" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Google Analytics</span>
+          </div>
+
+          <!-- Tool 4: Google Search Console -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 20l-3.5-3.5" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Google Search Console</span>
+          </div>
+
+          <!-- Tool 5: Canva -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 20a8 8 0 100-16 8 8 0 000 16z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 9.5c-.8-.9-2-1.5-3.2-1.5-2.3 0-4.3 1.8-4.3 4s2 4 4.3 4c1.3 0 2.5-.6 3.2-1.5" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Canva</span>
+          </div>
+
+          <!-- Tool 6: Semrush -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12c3-4 7-6 13-6l5 6-5 6c-6 0-10-2-13-6z" />
+                <circle cx="14" cy="12" r="2" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Semrush</span>
+          </div>
+
+          <!-- Tool 7: Excel -->
+          <div class="bg-matte-800 border border-white/10 hover:border-gold-500/60 p-8 rounded-sm flex flex-col items-center justify-center text-center gap-4 transition-all duration-300 group sm:col-span-3 lg:col-span-2">
+            <div class="w-12 h-12 rounded-full bg-matte-950 border border-white/10 flex items-center justify-center group-hover:border-gold-400/50 transition-colors">
+              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M10 4v16" />
+              </svg>
+            </div>
+            <span class="text-xs sm:text-sm font-medium text-offwhite tracking-wide">Excel</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: WHAT I CAN DO (SERVICES)
+         Editorial numbered list inspired by reference image
+    =========================================== -->
+    <section id="services" class="py-24 lg:py-36 bg-matte-950 border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold block mb-4">Services</span>
+            <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-offwhite">
+              What I Can Do
+            </h2>
+          </div>
+          <p class="text-neutral-400 max-w-sm text-sm leading-relaxed">
+            Focused execution across every stage of the performance marketing funnel.
+          </p>
+        </div>
+
+        <div class="border-t border-white/15">
+          
+          <!-- Service Row 01 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">01</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Paid Advertising
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              Google Ads &bull; Meta Ads
+            </span>
+          </div>
+
+          <!-- Service Row 02 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">02</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Campaign Optimization
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              ROI &bull; Conversion Tuning
+            </span>
+          </div>
+
+          <!-- Service Row 03 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">03</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Lead Generation Strategy
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              Funnels &bull; High-Intent Leads
+            </span>
+          </div>
+
+          <!-- Service Row 04 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">04</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Audience Research
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              Segmentation &bull; Insights
+            </span>
+          </div>
+
+          <!-- Service Row 05 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">05</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Marketing Analytics
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              GA4 &bull; Tracking
+            </span>
+          </div>
+
+          <!-- Service Row 06 -->
+          <div class="reveal group py-8 sm:py-10 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] px-2 transition-colors duration-300">
+            <div class="flex items-baseline gap-6 sm:gap-12">
+              <span class="text-sm font-semibold text-gold-400 tracking-[0.2em]">06</span>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-offwhite group-hover:text-gold-300 transition-colors">
+                Performance Reporting
+              </h3>
+            </div>
+            <span class="text-xs uppercase tracking-[0.2em] text-neutral-500 group-hover:text-gold-400 transition-colors pl-12 sm:pl-0">
+              Dashboards &bull; KPI Reviews
+            </span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6: CONTACT ME
+         Minimal luxury footer & interactive inquiry form
+    =========================================== -->
+    <section id="contact" class="py-24 lg:py-32 bg-matte-900 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          
+          <!-- Left Column: Direct Contact Details -->
+          <div class="lg:col-span-5 space-y-10 reveal">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.3em] text-gold-400 font-semibold block mb-4">Contact Me</span>
+              <h2 class="font-display font-bold text-4xl sm:text-5xl tracking-tight text-offwhite leading-tight">
+                Let's build measurable growth.
+              </h2>
+            </div>
+
+            <div class="space-y-6 pt-2">
+              
+              <!-- Email -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 group">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-1">Email</span>
+                  <a href="mailto:thansumit@gmail.com" class="text-base text-offwhite group-hover:text-gold-400 transition-colors">
+                    thansumit@gmail.com
+                  </a>
+                </div>
+                <button onclick="copyText('thansumit@gmail.com', 'Email copied!')" class="text-[10px] uppercase tracking-[0.2em] text-gold-400 border border-gold-500/30 hover:border-gold-400 px-3 py-1.5 rounded-sm transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 group">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-1">Phone</span>
+                  <a href="tel:8116769728" class="text-base text-offwhite group-hover:text-gold-400 transition-colors">
+                    8116769728
+                  </a>
+                </div>
+                <button onclick="copyText('8116769728', 'Phone number copied!')" class="text-[10px] uppercase tracking-[0.2em] text-gold-400 border border-gold-500/30 hover:border-gold-400 px-3 py-1.5 rounded-sm transition-colors">
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 group">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-1">LinkedIn</span>
+                  <a href="https://www.linkedin.com/search/results/all/?keywords=Sumit%20Thandar" target="_blank" rel="noopener noreferrer" class="text-base text-offwhite group-hover:text-gold-400 transition-colors">
+                    Sumit Thandar
+                  </a>
+                </div>
+                <a href="https://www.linkedin.com/search/results/all/?keywords=Sumit%20Thandar" target="_blank" rel="noopener noreferrer" class="text-[10px] uppercase tracking-[0.2em] text-neutral-400 hover:text-gold-400 transition-colors">
+                  View &rarr;
+                </a>
+              </div>
+
+              <!-- GitHub -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 group">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-[0.22em] text-neutral-500 mb-1">GitHub</span>
+                  <a href="https://github.com/thandsumit-rgb" target="_blank" rel="noopener noreferrer" class="text-base text-offwhite group-hover:text-gold-400 transition-colors">
+                    thandsumit-rgb
+                  </a>
+                </div>
+                <button onclick="copyText('thandsumit-rgb', 'GitHub ID copied!')" class="text-[10px] uppercase tracking-[0.2em] text-gold-400 border border-gold-500/30 hover:border-gold-400 px-3 py-1.5 rounded-sm transition-colors">
+                  Copy
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Column: Minimal Luxury Inquiry Form -->
+          <div class="lg:col-span-7 reveal delay-200">
+            <form id="contactForm" class="bg-matte-950 border border-white/10 p-8 sm:p-10 rounded-sm space-y-6">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label for="senderName" class="block text-[10px] uppercase tracking-[0.22em] text-neutral-400">Your Name</label>
+                  <input type="text" id="senderName" required placeholder="John Doe"
+                    class="w-full bg-matte-900 border border-white/15 focus:border-gold-400 text-offwhite placeholder-neutral-600 px-4 py-3.5 rounded-sm text-sm outline-none transition-colors" />
+                </div>
+                <div class="space-y-2">
+                  <label for="senderEmail" class="block text-[10px] uppercase tracking-[0.22em] text-neutral-400">Email Address</label>
+                  <input type="email" id="senderEmail" required placeholder="name@company.com"
+                    class="w-full bg-matte-900 border border-white/15 focus:border-gold-400 text-offwhite placeholder-neutral-600 px-4 py-3.5 rounded-sm text-sm outline-none transition-colors" />
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="senderMessage" class="block text-[10px] uppercase tracking-[0.22em] text-neutral-400">Message</label>
+                <textarea id="senderMessage" rows="5" required placeholder="Tell me about your project or campaign goals..."
+                  class="w-full bg-matte-900 border border-white/15 focus:border-gold-400 text-offwhite placeholder-neutral-600 px-4 py-3.5 rounded-sm text-sm outline-none transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-gold-500 hover:bg-gold-400 text-matte-950 font-semibold text-xs uppercase tracking-[0.22em] rounded-sm transition-all duration-300">
+                Send Inquiry
+              </button>
+
+              <p id="formConfirmation" class="hidden text-sm text-gold-400 pt-2">
+                Thank you for reaching out. Your message has been prepared for Sumit Thandar.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-matte-950 border-t border-white/5 py-8">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+      <p>&copy; 2026 Sumit Thandar. All rights reserved.</p>
+      <p class="uppercase tracking-[0.2em] text-[10px] text-neutral-600">Performance Marketing Portfolio</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Scroll Reveal Animation via Intersection Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 3. Active Navigation Highlight on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 4. Interactive Photo Upload for Hero & About Portraits
+    let activePhotoTarget = 'hero';
+    const photoUploadInput = document.getElementById('photoUploadInput');
+
+    function triggerPhotoUpload(target) {
+      activePhotoTarget = target;
+      photoUploadInput.click();
+    }
+
+    photoUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const imgSrc = event.target.result;
+        if (activePhotoTarget === 'hero') {
+          const heroImg = document.getElementById('heroPortraitImg');
+          heroImg.src = imgSrc;
+          showToast('Hero portrait updated!');
+        } else {
+          const aboutImg = document.getElementById('aboutPortraitImg');
+          aboutImg.src = imgSrc;
+          showToast('About portrait updated!');
+        }
+      };
+      reader.readAsDataURL(file);
+      photoUploadInput.value = '';
+    });
+
+    // 5. Copy to Clipboard Helper (safe for iFrames using execCommand)
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Could not copy text');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast notification helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // 6. Contact Form Handler
+    const contactForm = document.getElementById('contactForm');
+    const formConfirmation = document.getElementById('formConfirmation');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formConfirmation.classList.remove('hidden');
+      showToast('Inquiry received! Opening confirmation.');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
